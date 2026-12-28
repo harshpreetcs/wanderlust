@@ -30,12 +30,25 @@ app.get("/listings", async (req,res) => {
    res.render("listings/index.ejs",{allListing});
 });
 
+//New Route
+app.get("/listings/new",(req,res) => {
+    res.render("listings/new.ejs");
+});
+
 //show route
 app.get("/listings/:id",async (req,res) => {
     let {id} = req.params;
     // console.log(id);
     const listing = await Listing.findById(id);
     res.render("listings/show.ejs",{listing});
+});
+
+//Create Route
+app.post("/listings",async (req,res) => {
+    // let {title,decription,image,price,country,location} = req.body;
+    let newListing = new Listing(req.body.Listing);
+    await newListing.save();
+    res.redirect("/listings");
 });
 
 app.listen(8080, () => {
